@@ -4952,5 +4952,32 @@ document.querySelectorAll('.modal-bg').forEach(el => {
   </div>
 </div>
 
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  addDoc
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBYktwPDjmMdu3LEdkdw1ICTBoYP1v1Mcw",
+  authDomain: "area-manager-web.firebaseapp.com",
+  projectId: "area-manager-web",
+  storageBucket: "area-manager-web.firebasestorage.app",
+  messagingSenderId: "523274623160",
+  appId: "1:523274623160:web:d7aadbd6be1f093b88fc4d",
+  measurementId: "G-ZE6PRQC722"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.db = db;
+window.collection = collection;
+window.addDoc = addDoc;
+
+console.log("Firebase Connected");
+</script>
 </body>
 </html>
